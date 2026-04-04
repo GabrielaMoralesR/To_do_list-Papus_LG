@@ -1,4 +1,5 @@
-import mysql, { Connection, PoolOptions, RowDataPacket } from "mysql2/promise";
+import express, { Express, Request, Response } from "express";
+import mysql, { Connection, FieldPacket, PoolOptions, RowDataPacket } from "mysql2/promise";
 
 //VARIABLES DE ENTORNO PARA CONECTAR CON LA BASE DE DATOS
 const access : PoolOptions = {
@@ -14,7 +15,7 @@ const conn : Connection = mysql.createPool(access)
 
 
 //SE CREA INTERFACES PARA TENER UN MEJOR MANEJO DE LAS TABLAS
-interface tareas extends RowDataPacket{
+interface Tareas extends RowDataPacket{
     id : number,
     titulo : string,
     descripcion : string,
@@ -24,8 +25,21 @@ interface tareas extends RowDataPacket{
     id_categoria: number
 }
 
-interface categorias extends RowDataPacket{
+interface Categorias extends RowDataPacket{
     id_categoria: number,
     nombre: string
 }
 
+const app : Express = express();
+//PARA HACER CONSULTAS A LA BASE DE DATOS
+app.get("/", async(req: Request, res: Response) => {
+    try{
+        const resultDb : [Tareas[], FieldPacket[]]= await conn.query("SELECT * FROM tareas")
+        res.send(resultDb[0])
+    }
+    catch (err){
+        res.send("Error en la base de datos")
+        console.log("SNCHBAI")
+
+    }
+})
