@@ -31,6 +31,14 @@ interface Categorias extends RowDataPacket{
 }
 
 const app : Express = express();
+
+//LEVANTAR SERVIDOR 
+const port : number = Number(process.env["MYPPORT"]) || 3000
+app.listen(port,()=>{
+    console.log(`Escuchando en el servidor ${port}`)
+})
+
+
 //PARA HACER CONSULTAS A LA BASE DE DATOS
 app.get("/", async(req: Request, res: Response) => {
     try{
