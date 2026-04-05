@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express, { Express, Request, Response } from "express";
 import mysql, { Connection, FieldPacket, PoolOptions, RowDataPacket } from "mysql2/promise";
 
@@ -33,8 +36,8 @@ interface Categorias extends RowDataPacket{
 const app : Express = express();
 
 //LEVANTAR SERVIDOR 
-const port : number = Number(process.env["MYPPORT"]) || 3000
-app.listen(port,()=>{
+const port : number = Number(process.env["MYPORT"]) || 3000
+app.listen(port, "0.0.0.0", ()=>{
     console.log(`Escuchando en el servidor ${port}`)
 })
 
@@ -47,7 +50,6 @@ app.get("/", async(req: Request, res: Response) => {
     }
     catch (err){
         res.send("Error en la base de datos")
-        console.log("SNCHBAI")
-
+        console.log("SNCHBAI", err)
     }
 })
